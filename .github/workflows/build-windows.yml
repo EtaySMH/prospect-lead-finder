@@ -1,0 +1,16 @@
+# Push this folder to a GitHub repo and this workflow runs the tests on
+# Windows and produces a downloadable ProspectLeadFinder.exe build artifact.
+name: build-windows
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt pyinstaller
+      - run: python -m unittest discover -s tests -v
+      - run: pyinstaller --noconfirm --windowed --name ProspectLeadFinder --add-data "config;config" --add-data "templates;templates" --add-data "plugins;plugins" main.py
+      - uses: actions/upload-artifact@v4
+        with: { name: ProspectLeadFinder-windows, path: dist/ProspectLeadFinder }

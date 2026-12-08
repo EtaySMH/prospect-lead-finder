@@ -1,0 +1,30 @@
+"""Example plugin: read another state's public license CSV with custom columns.
+Rename to example_source.py to enable, then Source Management > Add source."""
+import csv
+from pathlib import Path
+
+from leadfinder.sources.base import Source
+
+
+class ExampleStateLicenses(Source):
+    type = "example_state_csv"
+    label = "Example: other-state license CSV"
+    quality = "government"
+    description = "Template for adding a new state's licensee file."
+    param_help = {"path": "Local CSV path", "state": "Two-letter state", "category": "Prospect category"}
+
+    def run(self, ctx):
+        with open(Path(self.params["path"]), encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                if ctx.stopped():
+                    return
+                ctx.counters["fetched"] += 1
+                yield {
+                    "first_name": row.get("FirstName"), "last_name": row.get("LastName"),
+                    "city": row.get("City"), "state": self.params.get("state"), "zip": row.get("Zip"),
+                    "license_number": row.get("LicenseNo"), "category": self.params.get("category"),
+                    "occupation": row.get("LicenseType"), "source_url": "file:" + Path(self.params["path"]).name,
+                    # only include phones the source itself publishes:
+                    "phones": [{"raw": row["Phone"], "status": "publicly-listed", "match_confidence": "high"}]
+                              if row.get("Phone") else [],
+                }

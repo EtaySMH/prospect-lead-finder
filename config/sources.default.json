@@ -1,0 +1,187 @@
+[
+  {
+    "id": "fl_dbpr_re_rgn8",
+    "name": "FL Realtors 01 - South Florida: Palm Beach, Martin, St. Lucie, Indian River, Okeechobee",
+    "type": "fl_dbpr",
+    "group": "South Florida",
+    "enabled": true,
+    "params": {
+      "urls": [
+        "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn8.csv"
+      ],
+      "layout": "real_estate"
+    }
+  },
+  {
+    "id": "fl_dbpr_re_rgn9",
+    "name": "FL Realtors 02 - South Florida: Broward",
+    "type": "fl_dbpr",
+    "group": "South Florida",
+    "enabled": true,
+    "params": {
+      "urls": [
+        "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn9.csv"
+      ],
+      "layout": "real_estate"
+    }
+  },
+  {
+    "id": "fl_dbpr_re_rgn10",
+    "name": "FL Realtors 03 - South Florida: Miami-Dade, Monroe",
+    "type": "fl_dbpr",
+    "group": "South Florida",
+    "enabled": true,
+    "params": {
+      "urls": [
+        "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn10.csv"
+      ],
+      "layout": "real_estate"
+    }
+  },
+  {
+    "id": "fl_dbpr_re_rgn12",
+    "name": "FL Realtors 04 - Central Florida: Orange",
+    "type": "fl_dbpr",
+    "group": "Central Florida",
+    "enabled": false,
+    "params": {
+      "urls": [
+        "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn12.csv"
+      ],
+      "layout": "real_estate"
+    }
+  },
+  {
+    "id": "fl_dbpr_re_rgn5",
+    "name": "FL Realtors 05 - Central Florida: Brevard, Lake, Osceola, Seminole, Volusia",
+    "type": "fl_dbpr",
+    "group": "Central Florida",
+    "enabled": false,
+    "params": {
+      "urls": [
+        "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn5.csv"
+      ],
+      "layout": "real_estate"
+    }
+  },
+  {
+    "id": "fl_dbpr_re_rgn13",
+    "name": "FL Realtors 06 - Tampa Bay: Hillsborough",
+    "type": "fl_dbpr",
+    "group": "Tampa Bay",
+    "enabled": false,
+    "params": {
+      "urls": [
+        "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn13.csv"
+      ],
+      "layout": "real_estate"
+    }
+  },
+  {
+    "id": "fl_dbpr_re_rgn6",
+    "name": "FL Realtors 07 - Tampa Bay: Pinellas, Pasco, Hernando, Manatee, Polk, Hardee",
+    "type": "fl_dbpr",
+    "group": "Tampa Bay",
+    "enabled": false,
+    "params": {
+      "urls": [
+        "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn6.csv"
+      ],
+      "layout": "real_estate"
+    }
+  },
+  {
+    "id": "fl_dbpr_re_rgn7",
+    "name": "FL Realtors 08 - Rest of Florida: Southwest: Lee, Collier, Sarasota, Charlotte, etc.",
+    "type": "fl_dbpr",
+    "group": "Rest of Florida",
+    "enabled": false,
+    "params": {
+      "urls": [
+        "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn7.csv"
+      ],
+      "layout": "real_estate"
+    }
+  },
+  {
+    "id": "fl_dbpr_re_rgn3",
+    "name": "FL Realtors 09 - Rest of Florida: Northeast: Duval, St. Johns, Clay, Flagler, Nassau, Baker",
+    "type": "fl_dbpr",
+    "group": "Rest of Florida",
+    "enabled": false,
+    "params": {
+      "urls": [
+        "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn3.csv"
+      ],
+      "layout": "real_estate"
+    }
+  },
+  {
+    "id": "fl_dbpr_re_rgn4",
+    "name": "FL Realtors 10 - Rest of Florida: North Central: Alachua, Marion, Citrus, Sumter, etc.",
+    "type": "fl_dbpr",
+    "group": "Rest of Florida",
+    "enabled": false,
+    "params": {
+      "urls": [
+        "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn4.csv"
+      ],
+      "layout": "real_estate"
+    }
+  },
+  {
+    "id": "fl_dbpr_re_rgn1",
+    "name": "FL Realtors 11 - Rest of Florida: Panhandle West: Escambia, Okaloosa, Bay, etc.",
+    "type": "fl_dbpr",
+    "group": "Rest of Florida",
+    "enabled": false,
+    "params": {
+      "urls": [
+        "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn1.csv"
+      ],
+      "layout": "real_estate"
+    }
+  },
+  {
+    "id": "fl_dbpr_re_rgn2",
+    "name": "FL Realtors 12 - Rest of Florida: Big Bend: Leon and surrounding counties",
+    "type": "fl_dbpr",
+    "group": "Rest of Florida",
+    "enabled": false,
+    "params": {
+      "urls": [
+        "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn2.csv"
+      ],
+      "layout": "real_estate"
+    }
+  },
+  {
+    "id": "web_roster_example",
+    "name": "Brokerage websites (add your roster URLs)",
+    "type": "website_roster",
+    "group": "Phone enrichment",
+    "enabled": false,
+    "params": {
+      "start_urls": [],
+      "category": "Realtor / Real Estate Agent",
+      "occupation": "Real Estate Agent",
+      "state": "FL",
+      "follow_links": true,
+      "only_match_existing": false
+    }
+  },
+  {
+    "id": "csv_provider_example",
+    "name": "Authorized provider CSV (set the file path)",
+    "type": "csv_import",
+    "group": "Imports",
+    "enabled": false,
+    "params": {
+      "path": "",
+      "provider_name": "",
+      "is_provider": true,
+      "phone_type_verified": false,
+      "default_state": "FL"
+    }
+  }
+]

@@ -1,0 +1,6 @@
+First Name,Last Name,Mobile,Line Type,City,State,Zip,Occupation,Company,Consent Date,Consent Method,Consent Evidence
+Linda,Nguyen,(305) 555-2346,mobile,Miami Beach,FL,33139,Realtor,Suncoast Realty Group,2026-11-02T14:05:00Z,Web form opt-in checkbox,https://example.com/optin/record/88412
+Derek,Holt,786-555-2410,mobile,Miami,FL,33130,Independent Consultant,Holt Consulting,,,
+Priya,Shah,,,,FL,33401,Freelance Designer,,,,
+,Unknown,954-555-2412,,,FL,,,,,,
+Sam,Lee,555-12,,,FL,,,,,,

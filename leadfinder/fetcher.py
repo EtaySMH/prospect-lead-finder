@@ -86,31 +86,34 @@ class PoliteFetcher:
     def allowed(self, url) -> bool:
         return self._robots(url).can_fetch(self.ua, url)
 
-    def _wait_turn(self, url):
+    def _wait_turn(self, url, api=False):
         origin = self._origin(url)
-        rp = self._robots(url)
         delay = self.min_delay
-        try:
-            cd = rp.crawl_delay(self.ua)
-            if cd:
-                delay = max(delay, float(cd))
-        except Exception:
-            pass
+        if not api:
+            try:
+                cd = self._robots(url).crawl_delay(self.ua)
+                if cd:
+                    delay = max(delay, float(cd))
+            except Exception:
+                pass
         last = self.last_hit.get(origin, 0)
         wait = last + delay - time.monotonic()
         if wait > 0 and self.control.sleep(wait):
             raise InterruptedError
         self.last_hit[origin] = time.monotonic()
 
-    def get(self, url, stream=False) -> requests.Response:
+    def get(self, url, stream=False, api=False) -> requests.Response:
+        """api=True is for official open-data APIs and published bulk downloads,
+        which exist for programmatic use; robots.txt (a rule for web crawlers)
+        isn't consulted for those, but rate limiting and block handling still apply."""
         origin = self._origin(url)
         if origin in self.blocked_hosts:
             raise Blocked(f"{origin} previously blocked access: {self.blocked_hosts[origin]}")
-        if not self.allowed(url):
+        if not api and not self.allowed(url):
             raise Blocked(f"robots.txt disallows {url}")
         if self.control.checkpoint():
             raise InterruptedError
-        self._wait_turn(url)
+        self._wait_turn(url, api)
         r = self.session.get(url, timeout=self.timeout, stream=stream)
         if r.status_code in (401, 402, 403, 407, 429, 451):
             self.blocked_hosts[origin] = f"HTTP {r.status_code}"
@@ -123,8 +126,8 @@ class PoliteFetcher:
                 raise Blocked(f"{url} shows a login or CAPTCHA wall; not bypassing")
         return r
 
-    def download(self, url, dest, progress=None):
-        r = self.get(url, stream=True)
+    def download(self, url, dest, progress=None, api=False):
+        r = self.get(url, stream=True, api=api)
         total = int(r.headers.get("Content-Length") or 0)
         got = 0
         with open(dest, "wb") as f:

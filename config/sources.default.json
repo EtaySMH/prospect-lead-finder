@@ -10,7 +10,8 @@
         "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn8.csv"
       ],
       "layout": "real_estate"
-    }
+    },
+    "state": "FL"
   },
   {
     "id": "fl_dbpr_re_rgn9",
@@ -23,7 +24,8 @@
         "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn9.csv"
       ],
       "layout": "real_estate"
-    }
+    },
+    "state": "FL"
   },
   {
     "id": "fl_dbpr_re_rgn10",
@@ -36,7 +38,8 @@
         "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn10.csv"
       ],
       "layout": "real_estate"
-    }
+    },
+    "state": "FL"
   },
   {
     "id": "fl_dbpr_re_rgn12",
@@ -49,7 +52,8 @@
         "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn12.csv"
       ],
       "layout": "real_estate"
-    }
+    },
+    "state": "FL"
   },
   {
     "id": "fl_dbpr_re_rgn5",
@@ -62,7 +66,8 @@
         "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn5.csv"
       ],
       "layout": "real_estate"
-    }
+    },
+    "state": "FL"
   },
   {
     "id": "fl_dbpr_re_rgn13",
@@ -75,7 +80,8 @@
         "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn13.csv"
       ],
       "layout": "real_estate"
-    }
+    },
+    "state": "FL"
   },
   {
     "id": "fl_dbpr_re_rgn6",
@@ -88,7 +94,8 @@
         "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn6.csv"
       ],
       "layout": "real_estate"
-    }
+    },
+    "state": "FL"
   },
   {
     "id": "fl_dbpr_re_rgn7",
@@ -101,7 +108,8 @@
         "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn7.csv"
       ],
       "layout": "real_estate"
-    }
+    },
+    "state": "FL"
   },
   {
     "id": "fl_dbpr_re_rgn3",
@@ -114,7 +122,8 @@
         "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn3.csv"
       ],
       "layout": "real_estate"
-    }
+    },
+    "state": "FL"
   },
   {
     "id": "fl_dbpr_re_rgn4",
@@ -127,7 +136,8 @@
         "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn4.csv"
       ],
       "layout": "real_estate"
-    }
+    },
+    "state": "FL"
   },
   {
     "id": "fl_dbpr_re_rgn1",
@@ -140,7 +150,8 @@
         "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn1.csv"
       ],
       "layout": "real_estate"
-    }
+    },
+    "state": "FL"
   },
   {
     "id": "fl_dbpr_re_rgn2",
@@ -153,6 +164,94 @@
         "https://www2.myfloridalicense.com/sto/file_download/extracts/RE_rgn2.csv"
       ],
       "layout": "real_estate"
+    },
+    "state": "FL"
+  },
+  {
+    "id": "od_ny_realestate",
+    "name": "NY \u2013 Active Real Estate Salespersons and Brokers (NY Dept. of State)",
+    "type": "open_data",
+    "state": "NY",
+    "group": "New York",
+    "enabled": true,
+    "params": {
+      "state": "NY",
+      "domain": "data.ny.gov",
+      "dataset": "yg7h-zjbf",
+      "name_order": "last_first",
+      "category": "Realtor / Real Estate Agent",
+      "keep_status": []
+    }
+  },
+  {
+    "id": "od_ct_realestate",
+    "name": "CT \u2013 Real Estate Salespersons with Associated Broker (CT DCP)",
+    "type": "open_data",
+    "state": "CT",
+    "group": "Connecticut",
+    "enabled": true,
+    "params": {
+      "state": "CT",
+      "domain": "data.ct.gov",
+      "dataset": "6tja-6vdt",
+      "category": "Realtor / Real Estate Agent",
+      "keep_status": [
+        "active"
+      ]
+    }
+  },
+  {
+    "id": "od_co_realestate",
+    "name": "CO \u2013 Professional & Occupational Licenses, real estate (DORA)",
+    "type": "open_data",
+    "state": "CO",
+    "group": "Colorado",
+    "enabled": true,
+    "params": {
+      "state": "CO",
+      "domain": "data.colorado.gov",
+      "dataset": "7s5z-vewr",
+      "q": "real estate",
+      "keep_status": [
+        "active"
+      ]
+    }
+  },
+  {
+    "id": "od_il_realestate",
+    "name": "IL \u2013 Professional Licensing, real estate rows (IDFPR) \u2013 large file",
+    "type": "open_data",
+    "state": "IL",
+    "group": "Illinois",
+    "enabled": true,
+    "params": {
+      "state": "IL",
+      "url": "https://data.illinois.gov/datastore/dump/002129bd-05cd-4082-9fb1-327371845b9a",
+      "keywords": [
+        "real estate"
+      ],
+      "keep_status": [
+        "active"
+      ]
+    }
+  },
+  {
+    "id": "od_tx_tdlr_contractors",
+    "name": "TX \u2013 TDLR license holders: contractors (small-business owners)",
+    "type": "open_data",
+    "state": "TX",
+    "group": "Texas",
+    "enabled": true,
+    "params": {
+      "state": "TX",
+      "domain": "data.austintexas.gov",
+      "dataset": "7358-krk7",
+      "q": "contractor",
+      "keywords": [
+        "contractor"
+      ],
+      "category": "Small Business Owner",
+      "keep_status": []
     }
   },
   {
@@ -168,7 +267,8 @@
       "state": "FL",
       "follow_links": true,
       "only_match_existing": false
-    }
+    },
+    "state": "*"
   },
   {
     "id": "csv_provider_example",
@@ -182,6 +282,7 @@
       "is_provider": true,
       "phone_type_verified": false,
       "default_state": "FL"
-    }
+    },
+    "state": "*"
   }
 ]

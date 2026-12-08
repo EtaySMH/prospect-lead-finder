@@ -42,6 +42,7 @@ DEFAULT_SETTINGS = {
     "auto_search_hours": 0,            # run SEARCH automatically every N hours while the app is open (0 = off)
     "update_repo": "",                 # GitHub "owner/repo" that publishes releases; app updates itself from it
     "auto_update_check": True,
+    "selected_states": ["FL"],         # states turned on with the state toggles
 }
 
 
@@ -72,10 +73,27 @@ def save_settings(s: dict):
 
 
 def load_sources_config() -> list:
+    """Your source list. Built-in sources added in newer versions are merged in
+    (by id) without changing anything you've edited."""
     ensure_dirs()
+    defaults = json.loads(DEFAULT_SOURCES_PATH.read_text(encoding="utf-8"))
     if not SOURCES_PATH.exists():
-        SOURCES_PATH.write_text(DEFAULT_SOURCES_PATH.read_text(encoding="utf-8"), encoding="utf-8")
-    return json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
+        SOURCES_PATH.write_text(json.dumps(defaults, indent=2), encoding="utf-8")
+        return defaults
+    mine = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
+    have = {s.get("id") for s in mine}
+    changed = False
+    for s in mine:  # older configs: tag sources with a state
+        if "state" not in s:
+            s["state"] = "FL" if s.get("type") == "fl_dbpr" else (s.get("params", {}).get("state") or "*")
+            changed = True
+    for d in defaults:
+        if d.get("id") not in have:
+            mine.append(d)
+            changed = True
+    if changed:
+        save_sources_config(mine)
+    return mine
 
 
 def save_sources_config(cfg: list):

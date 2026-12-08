@@ -16,7 +16,7 @@ All your data stays in the `data` folder: the database, backups, exports, logs a
 ## Daily workflow
 
 1. **Settings tab:** put your email in "Crawler identity". Websites can see who is visiting, and good-citizen crawling depends on it.
-2. **Source Management:** the South Florida realtor license files are on by default. Turn on Central Florida, Tampa Bay or the rest of Florida when you're ready. Add brokerage roster URLs to "Brokerage websites" (see `docs/DATA_SOURCES.md`).
+2. **Dashboard → States to search:** tick the states you want. FL, NY, CT, CO, IL and TX have built-in sources. For any other state, click **Find sources for ticked states…** to search that state's official open-data portal. **Source Management** lists every source. The South Florida realtor license files are on by default. Turn on Central Florida, Tampa Bay or the rest of Florida when you're ready. Add brokerage roster URLs to "Brokerage websites" (see `docs/DATA_SOURCES.md`).
 3. Click **SEARCH / SCRAPE PROSPECTS**. You can use **PAUSE** and **STOP** at any time. To narrow the license files to an area, fill in counties, cities or ZIP prefixes on the Dashboard.
 4. **View All Prospects:** filter by state, city, ZIP, occupation, category, phone type, verification status, consent status, score or source. Click a row to see why it got its score (and, for Discovery rows, exactly why it isn't qualified yet), where each number came from, and what's blocking it from being text-ready.
 5. **Consent & Do-Not-Call:** import the National DNC list for your area codes, plus any opt-out lists. To record a documented opt-in, select the prospect and click "Record texting consent…".

@@ -50,6 +50,48 @@ You can set `counties`, `cities`, `zips` and `keep_secondary_status` in the sour
 
 These are public records. DBPR asks users to read its ReadMe/Disclaimer, and it provides no technical support for the files. The app downloads each file once per run, politely.
 
+## 1b. Any state's open-data license files (`open_data`): free, government
+
+**How you use it**
+
+Tick states on the Dashboard and press **SEARCH**. Only sources for the ticked states run. Sources marked `*` (website rosters and CSV imports) run for any selection.
+
+**Built in**
+
+| State | Dataset | What it holds |
+|---|---|---|
+| FL | DBPR licensee files (section 1) | Realtors and brokers by region |
+| NY | data.ny.gov `yg7h-zjbf` | Active real estate salespersons and brokers, with the business each one works for |
+| CT | data.ct.gov `6tja-6vdt` | Licensed salespersons with their associated broker |
+| CO | data.colorado.gov `7s5z-vewr` | DORA professional licenses, narrowed with the search "real estate" |
+| IL | data.illinois.gov "Professional Licensing" (CSV download) | All IDFPR licenses, filtered to real estate. **Very large file.** |
+| TX | data.austintexas.gov `7358-krk7` | TDLR license holders, narrowed to contractors (small-business owners) |
+
+**Other states**
+
+Click **Find sources for ticked states…**. The app searches each ticked state's official open-data portal, using the Socrata Discovery API or CKAN search, for license datasets. You pick the ones that list individual license holders, and they're added as sources.
+
+**How columns are recognized**
+
+Columns are recognized automatically: first, last or full name, business or broker, address, city, state, ZIP, phone, license number, license type and status.
+
+- Business and organization rows (offices, corporations, branches) are skipped.
+- Inactive licensees are skipped by default (`keep_status`).
+- If a state lists names as "LAST FIRST" with no comma, set `name_order` to `last_first`.
+- If a column is picked wrongly, set `columns` in the source's settings, for example `{"raw_name": "Licensee"}`.
+
+**Phones**
+
+Some states' files include a business phone. When a phone sits in the same row as the licensee's name, it's matched to that person with high confidence. Most real-estate files have no phone, so those records start on the Discovery list.
+
+**robots.txt**
+
+robots.txt is a rule for web crawlers, so it isn't checked for official open-data APIs and published bulk downloads. Those exist for programmatic use. Rate limits and block handling still apply.
+
+**States with no public bulk file**
+
+Many states offer only a one-at-a-time lookup website, often with CAPTCHAs. The app does not scrape those. For those states, use brokerage roster pages (`website_roster`), a provider CSV, or a public-records request to the licensing board, then import the file.
+
 ## 2. Business website rosters (`website_roster`): free, public business pages
 
 **What it is**

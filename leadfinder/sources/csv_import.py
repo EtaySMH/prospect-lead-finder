@@ -61,7 +61,7 @@ class CSVImport(Source):
             import hashlib
             path = Path(ctx.cache_dir) / ("csv_" + hashlib.md5(self.params["url"].encode()).hexdigest()[:10] + ".csv")
             ctx.log(f"Downloading {self.params['url']}")
-            ctx.fetcher.download(self.params["url"], path)
+            ctx.fetcher.download(self.params["url"], path, api=True)
         else:
             path = Path(self.params["path"])
         raw = path.read_bytes()

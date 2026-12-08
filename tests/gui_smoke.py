@@ -35,13 +35,15 @@ messagebox.askyesno = lambda *a, **k: False
 app = gui.App()
 app.settings["min_delay_seconds"] = 0
 app.src_cfg[:] = [
-    {"id": "fl_dbpr_test", "name": "FL Realtors - test file", "type": "fl_dbpr", "group": "South Florida", "enabled": True,
+    {"id": "fl_dbpr_test", "name": "FL Realtors - test file", "type": "fl_dbpr", "group": "South Florida", "enabled": True, "state": "FL",
      "params": {"urls": [base + "/RE_rgn_test.csv"], "layout": "real_estate"}},
-    {"id": "web_roster", "name": "Brokerage websites", "type": "website_roster", "group": "Phone enrichment", "enabled": True,
+    {"id": "web_roster", "name": "Brokerage websites", "type": "website_roster", "group": "Phone enrichment", "enabled": True, "state": "*",
      "params": {"start_urls": [base + "/index.html"], "category": "Realtor / Real Estate Agent", "state": "FL"}},
-    {"id": "provider_csv", "name": "Provider CSV", "type": "csv_import", "group": "Imports", "enabled": True,
+    {"id": "provider_csv", "name": "Provider CSV", "type": "csv_import", "group": "Imports", "enabled": True, "state": "*",
      "params": {"path": str(FIX / "provider_sample.csv"), "is_provider": True, "phone_type_verified": True}},
 ]
+app.src_cfg.append({"id": "od_ny", "name": "NY realtors", "type": "open_data", "state": "NY", "enabled": True, "params": {}})
+app.state_vars["NY"].set(False)
 app.load_sources()
 
 

@@ -2,7 +2,7 @@
 
 All tests run real code end to end: a real SQLite database, real HTTP requests to a local test website that has a `robots.txt`, real CSV files, and the real GUI. Run them yourself with `.venv\Scripts\python -m unittest discover -s tests -v`.
 
-**Result: 24 of 24 automated tests pass, and the GUI smoke test passes. The frozen (.exe-style) build also starts and creates its data folder.**
+**Result: 29 of 29 automated tests pass, and the GUI smoke test passes. The frozen (.exe-style) build also starts and creates its data folder.**
 
 ## What the checks prove
 
@@ -23,7 +23,7 @@ All tests run real code end to end: a real SQLite database, real HTTP requests t
 | CSVs open in Excel | Exact OnlySales column order, UTF-8 BOM, CRLF line endings, 10-digit phones, one row per phone. | Pass (format checked; not opened in a real Excel) |
 | Only textable numbers qualify | A number with no Cell/Mobile label and no carrier check stays on Discovery. A carrier result of \"mobile\" moves it to Qualified; \"landline\" keeps it out. Every row in the Qualified CSV has Phone Type = mobile. | Pass |
 | Auto-update | Against a fake GitHub release: it finds the newer version, downloads and unpacks it, and the swap script skips the `data` folder. | Pass (the Windows swap step itself isn't run here) |
-| Pause / Stop | Paused runs make no progress, resume continues, and Stop ends the run with the status "stopped". | Pass |
+| Any-state open data | Against a fake Socrata portal: paging, full-text filter, LAST-FIRST names, business rows skipped, word-exact status filter (INACTIVE isn't treated as ACTIVE), same-row phone matched, dataset discovery, and the user's source edits kept when new built-ins are merged in. | Pass (live portals not reachable from the build machine) |\n| Pause / Stop | Paused runs make no progress, resume continues, and Stop ends the run with the status "stopped". | Pass |
 | Scale | 40,000 license rows imported in about 5.5 s. A re-run of the same 40,000 takes about 4.7 s and creates 0 duplicates. | Pass |
 | Plugins | A sample plugin dropped into the folder loads without a rebuild. | Pass |
 

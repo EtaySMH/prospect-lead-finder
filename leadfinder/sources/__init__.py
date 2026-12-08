@@ -8,10 +8,11 @@ from pathlib import Path
 from .base import Source, SourceContext  # noqa: F401
 from .csv_import import CSVImport
 from .fl_dbpr import FloridaDBPR
+from .open_data import OpenData
 from .website_roster import WebsiteRoster
 
 log = logging.getLogger(__name__)
-REGISTRY: dict[str, type[Source]] = {c.type: c for c in (FloridaDBPR, WebsiteRoster, CSVImport)}
+REGISTRY: dict[str, type[Source]] = {c.type: c for c in (FloridaDBPR, OpenData, WebsiteRoster, CSVImport)}
 
 
 def load_plugins(folder: Path):

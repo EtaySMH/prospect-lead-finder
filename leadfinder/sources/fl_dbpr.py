@@ -71,7 +71,7 @@ class FloridaDBPR(Source):
                 if got - last[0] > 2_000_000:
                     last[0] = got
                     ctx.log(f"  ...{got/1e6:.1f} MB" + (f" of {total/1e6:.1f} MB" if total else ""))
-            ctx.fetcher.download(url, dest, prog)
+            ctx.fetcher.download(url, dest, prog, api=True)  # published bulk download
             yield dest, url
 
     def run(self, ctx):

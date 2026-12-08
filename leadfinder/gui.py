@@ -11,7 +11,7 @@ from datetime import datetime
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
-from . import APP_NAME, __version__, backup, config, exporter, lookup, sources, updater
+from . import APP_NAME, __version__, backup, config, exporter, lookup, sources, states, updater
 from .db import Database
 from .engine import run_sources
 from .fetcher import Control
@@ -128,15 +128,31 @@ class App(tk.Tk):
         self.tbl_occ = self._mini_table(mid, "Records by category / occupation", 1)
         self.tbl_src = self._mini_table(mid, "Records collected per source", 2)
 
-        sf = ttk.LabelFrame(f, text="Search area (optional — narrows the license-file sources)", padding=8)
-        sf.pack(fill="x", pady=(10, 0))
+        stf = ttk.LabelFrame(f, text="States to search — tick the states, then press SEARCH   (● = has sources ready)", padding=6)
+        stf.pack(fill="x", pady=(10, 0))
+        grid = ttk.Frame(stf); grid.pack(side="top", anchor="w")
+        self.state_vars = {}
+        sel = set(self.settings.get("selected_states") or ["FL"])
+        for i, code in enumerate(states.STATES):
+            v = tk.BooleanVar(value=code in sel)
+            self.state_vars[code] = v
+            cb = ttk.Checkbutton(grid, text=code, variable=v, command=self._states_changed, width=5)
+            cb.grid(row=i // 17, column=i % 17, sticky="w")
+            self.state_vars[code + "_cb"] = cb
+        sb = ttk.Frame(stf); sb.pack(side="top", fill="x", pady=(4, 0))
+        ttk.Button(sb, text="All states", command=lambda: self._set_states(True)).pack(side="left")
+        ttk.Button(sb, text="None", command=lambda: self._set_states(False)).pack(side="left", padx=4)
+        ttk.Button(sb, text="🔍 Find sources for ticked states…", command=self.discover_dialog).pack(side="left")
+        self.lbl_states = ttk.Label(sb, text="", foreground=GREY)
+        self.lbl_states.pack(side="left", padx=10)
+
+        sf = ttk.LabelFrame(f, text="Narrow the area (optional, for license files)", padding=6)
+        sf.pack(fill="x", pady=(6, 0))
         self.f_counties, self.f_cities, self.f_zips = tk.StringVar(), tk.StringVar(), tk.StringVar()
-        for i, (lbl, var) in enumerate([("Counties (comma-sep, e.g. DADE, BROWARD)", self.f_counties),
+        for i, (lbl, var) in enumerate([("Counties (e.g. DADE, BROWARD)", self.f_counties),
                                         ("Cities", self.f_cities), ("ZIP prefixes (e.g. 331, 33301)", self.f_zips)]):
             ttk.Label(sf, text=lbl).grid(row=0, column=i * 2, sticky="w", padx=(0, 4))
-            ttk.Entry(sf, textvariable=var, width=28).grid(row=0, column=i * 2 + 1, sticky="w", padx=(0, 12))
-        ttk.Label(sf, text="Which sources run is set on the Sources tab (South Florida is on by default).",
-                  foreground=GREY).grid(row=1, column=0, columnspan=6, sticky="w", pady=(6, 0))
+            ttk.Entry(sf, textvariable=var, width=26).grid(row=0, column=i * 2 + 1, sticky="w", padx=(0, 12))
 
         lf = ttk.LabelFrame(f, text="Activity log", padding=4)
         lf.pack(fill="both", expand=True, pady=(10, 0))
@@ -145,6 +161,107 @@ class App(tk.Tk):
         self.logbox.configure(yscrollcommand=sb.set)
         self.logbox.pack(side="left", fill="both", expand=True)
         sb.pack(side="right", fill="y")
+
+    # -------------------------------------------------------------- states
+    def selected_states(self):
+        return [c for c in states.STATES if self.state_vars[c].get()]
+
+    def _set_states(self, on):
+        for c in states.STATES:
+            self.state_vars[c].set(on)
+        self._states_changed()
+
+    def _states_changed(self):
+        self.settings["selected_states"] = self.selected_states()
+        config.save_settings(self.settings)
+        self._refresh_state_labels()
+
+    def _sources_for_states(self, codes):
+        codes = set(codes)
+        return [s for s in self.src_cfg if s.get("enabled", True) and (s.get("state", "*") in codes or s.get("state", "*") == "*")]
+
+    def _refresh_state_labels(self):
+        ready = {s.get("state") for s in self.src_cfg if s.get("enabled", True)}
+        for c in states.STATES:
+            self.state_vars[c + "_cb"].config(text=c + (" ●" if c in ready else ""))
+        sel = self.selected_states()
+        n = len([s for s in self._sources_for_states(sel) if s.get("state") != "*"])
+        missing = [c for c in sel if c not in ready]
+        txt = f"{len(sel)} state(s) ticked, {n} state source(s) will run."
+        if missing:
+            txt += f" No sources yet for: {', '.join(missing[:12])}{'…' if len(missing) > 12 else ''} — use 'Find sources'."
+        self.lbl_states.config(text=txt)
+
+    def discover_dialog(self):
+        sel = self.selected_states()
+        if not sel:
+            messagebox.showinfo(APP_NAME, "Tick at least one state first."); return
+        win = tk.Toplevel(self); win.title("Find license data sources"); win.geometry("1000x560"); win.transient(self)
+        top = ttk.Frame(win, padding=8); top.pack(fill="x")
+        v_q = tk.StringVar(value="real estate license")
+        v_cat = tk.StringVar(value="Realtor / Real Estate Agent")
+        ttk.Label(top, text="Look for:").pack(side="left")
+        ttk.Combobox(top, textvariable=v_q, width=28, values=["real estate license", "professional license", "contractor license",
+                     "insurance license", "cosmetology license", "business license"]).pack(side="left", padx=4)
+        ttk.Label(top, text="Category for these leads:").pack(side="left", padx=(12, 0))
+        ttk.Combobox(top, textvariable=v_cat, values=CATEGORIES[1:], width=28).pack(side="left", padx=4)
+        btn = ttk.Button(top, text="Search portals", command=lambda: go()); btn.pack(side="left", padx=8)
+        info = ttk.Label(win, text=f"Searching the official open-data portals of: {', '.join(sel)}. States without a public "
+                         "portal or bulk file won't return results — use brokerage websites or a provider CSV there.",
+                         foreground=GREY, wraplength=960, padding=(8, 0)); info.pack(anchor="w")
+        cols = ("state", "title", "kind", "where")
+        tv = ttk.Treeview(win, columns=cols, show="headings", selectmode="extended")
+        for c, h, w in zip(cols, ("State", "Dataset", "Type", "Portal"), (50, 560, 70, 280)):
+            tv.heading(c, text=h); tv.column(c, width=w)
+        tv.pack(fill="both", expand=True, padx=8, pady=6)
+        status = ttk.Label(win, text="", foreground=GREY); status.pack(anchor="w", padx=8)
+        found = {}
+
+        def go():
+            tv.delete(*tv.get_children()); found.clear(); btn.config(state="disabled")
+            status.config(text="Searching…")
+            q = v_q.get().strip() or "license"
+
+            def work():
+                res, errs = [], []
+                for code in sel:
+                    try:
+                        res += states.discover(code, q)
+                    except Exception as e:
+                        errs.append(f"{code}: {e}")
+                self.after(0, lambda: show(res, errs))
+            threading.Thread(target=work, daemon=True).start()
+
+        def show(res, errs):
+            btn.config(state="normal")
+            have = {(s.get("params", {}).get("dataset") or s.get("params", {}).get("url")) for s in self.src_cfg}
+            for i, it in enumerate(res):
+                key = it.get("dataset") or it.get("url")
+                found[str(i)] = it
+                tv.insert("", "end", iid=str(i), values=(it["state"], it["title"] + ("   (already added)" if key in have else ""),
+                                                          it["kind"], it["domain"]))
+            nores = [c for c in sel if c not in {r["state"] for r in res}]
+            msg = f"{len(res)} dataset(s) found. Select the ones that list individual license holders, then Add."
+            if nores:
+                msg += f"  Nothing found for: {', '.join(nores)}."
+            if errs:
+                msg += "  Errors: " + "; ".join(errs[:3])
+            status.config(text=msg)
+
+        def add():
+            picked = [found[i] for i in tv.selection()]
+            if not picked:
+                return
+            q = v_q.get().replace("license", "").strip()
+            for it in picked:
+                cfg = states.source_from_discovery(it, v_cat.get(), q)
+                if cfg["id"] not in {s.get("id") for s in self.src_cfg}:
+                    self.src_cfg.append(cfg)
+            self._save_sources(); self._refresh_state_labels()
+            messagebox.showinfo(APP_NAME, f"Added {len(picked)} source(s). They'll run when their state is ticked.", parent=win)
+            win.destroy()
+        ttk.Button(win, text="Add selected as sources", command=add).pack(anchor="e", padx=8, pady=6)
+        go()
 
     def _mini_table(self, parent, title, col):
         lf = ttk.LabelFrame(parent, text=title, padding=4)
@@ -400,9 +517,9 @@ class App(tk.Tk):
         ttk.Label(f, text="Double-click a source to turn it on/off. Sources run top to bottom. "
                           "Edit settings with 'Edit…'. New source types can be dropped into the plugins folder.",
                   foreground=GREY).pack(anchor="w")
-        cols = ("on", "name", "type", "group", "detail")
+        cols = ("on", "state", "name", "type", "group", "detail")
         self.tv_src = ttk.Treeview(f, columns=cols, show="headings", height=16)
-        for c, h, w in zip(cols, ("On", "Name", "Type", "Group", "Settings"), (40, 420, 120, 130, 420)):
+        for c, h, w in zip(cols, ("On", "State", "Name", "Type", "Group", "Settings"), (40, 50, 420, 100, 120, 400)):
             self.tv_src.heading(c, text=h); self.tv_src.column(c, width=w)
         self.tv_src.pack(fill="both", expand=True, pady=6)
         self.tv_src.bind("<Double-1>", lambda e: self._toggle_source())
@@ -420,9 +537,11 @@ class App(tk.Tk):
         for i, s in enumerate(self.src_cfg):
             p = s.get("params", {})
             detail = ", ".join(f"{k}={v if not isinstance(v, list) else str(len(v)) + ' item(s)'}" for k, v in p.items() if v not in ("", None, [], False))
-            self.tv_src.insert("", "end", iid=str(i), values=("✔" if s.get("enabled", True) else "—", s.get("name"), s.get("type"), s.get("group", ""), detail))
+            self.tv_src.insert("", "end", iid=str(i), values=("✔" if s.get("enabled", True) else "—", s.get("state", "*"), s.get("name"), s.get("type"), s.get("group", ""), detail))
         self.lbl_types.config(text="Available source types: " + "; ".join(f"{t} — {c.description}" for t, c in sources.REGISTRY.items()))
         self.cb_source["values"] = [""] + [s.get("id") for s in self.src_cfg]
+        if hasattr(self, "state_vars"):
+            self._refresh_state_labels()
 
     def _sel_src(self):
         sel = self.tv_src.selection()
@@ -461,8 +580,11 @@ class App(tk.Tk):
         if not t:
             return
         cls = sources.REGISTRY[t]
-        cfg = {"id": f"{t}_{datetime.now():%Y%m%d%H%M%S}", "name": cls.label, "type": t, "group": "Custom",
-               "enabled": True, "params": {k: ([] if "List" in v else "") for k, v in cls.param_help.items()}}
+        st = self._choose("State", "Which state does this source cover? (* = any / several)", ["*"] + list(states.STATES))
+        if not st:
+            return
+        cfg = {"id": f"{t}_{datetime.now():%Y%m%d%H%M%S}", "name": cls.label, "type": t, "group": "Custom", "state": st,
+               "enabled": True, "params": {k: ([] if "list" in v.lower() else "") for k, v in cls.param_help.items()}}
         if self._source_editor(cfg):
             self.src_cfg.append(cfg); self._save_sources()
 
@@ -720,10 +842,15 @@ class App(tk.Tk):
             self.after(60_000, self._auto_search_tick)
 
     def start_search(self):
-        enabled = [s for s in self.src_cfg if s.get("enabled", True)]
-        if not enabled:
-            messagebox.showinfo(APP_NAME, "No sources are turned on. Go to Source Management and turn one on."); return
-        self._launch(enabled)
+        sel = self.selected_states()
+        if not sel:
+            messagebox.showinfo(APP_NAME, "Tick at least one state on the Dashboard."); return
+        run = self._sources_for_states(sel)
+        if not run:
+            messagebox.showinfo(APP_NAME, "No sources are turned on for the ticked states. Click 'Find sources for ticked "
+                                          "states…' on the Dashboard, or add one under Source Management."); return
+        self._log(f"Searching {', '.join(sel)} with {len(run)} source(s).")
+        self._launch(run)
 
     def _launch(self, cfgs, job=None):
         if self.worker and self.worker.is_alive():
